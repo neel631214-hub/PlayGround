@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Horror School Escape</title>
+<style>
+:root{--ink:#edf3ef;--gold:#dcbf66;--cyan:#71c7bd;--red:#b64e4b}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#06090b;color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif;touch-action:none}
+canvas{display:block;width:100%;height:100%;cursor:crosshair}
+#hud{position:fixed;inset:0;pointer-events:none}.top{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start}.title{font-weight:900;font-size:13px;letter-spacing:2px;text-shadow:0 2px 8px #000}.stats{display:flex;gap:8px}.pill{background:#0b1110bb;border:1px solid #52605b;border-radius:999px;padding:7px 10px;font-size:12px;backdrop-filter:blur(4px)}
+#keycard{color:var(--gold)}#message{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:#090d0dcc;border-left:3px solid var(--gold);padding:10px 14px;font-size:13px;text-align:center;opacity:0;transition:.25s;white-space:nowrap}.show{opacity:1!important}
+#prompt{position:absolute;left:50%;bottom:42px;transform:translateX(-50%);background:#101817e8;border:1px solid #718078;padding:8px 12px;border-radius:7px;font-size:12px;display:none}.cross{position:absolute;left:50%;top:50%;width:8px;height:8px;transform:translate(-50%,-50%);border:1px solid #b9c6c1;border-radius:50%;box-shadow:0 0 8px #000}
+#flash{position:absolute;inset:0;background:#a21e1e;opacity:0;transition:opacity .12s}.hurt{opacity:.38!important}
+#minimap{position:absolute;right:18px;bottom:18px;width:150px;height:150px;border:1px solid #59645f;background:#080d0cd9;border-radius:8px;image-rendering:pixelated}.screen{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#28322f 0,#101514 45%,#060808 100%);text-align:center;padding:24px}.screen.hidden{display:none}.card{max-width:520px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:5px;font-weight:900}.card h1{font-family:Georgia,serif;font-size:clamp(42px,9vw,78px);line-height:.9;margin:18px 0;text-transform:uppercase;text-shadow:0 8px 30px #000}.card p{color:#b9c2be;line-height:1.6;max-width:430px;margin:0 auto 24px}.btn{pointer-events:auto;border:1px solid #b8a867;background:var(--gold);color:#15170f;border-radius:8px;padding:14px 28px;font-size:14px;font-weight:900;cursor:pointer}.secondary{background:#1a2421;color:#dce3df;border-color:#52615a;margin-left:8px}.controls{margin-top:18px;font-size:11px;color:#8e9a95}
+@media(max-width:600px){#minimap{width:110px;height:110px}.top{top:8px;left:10px;right:10px}.stats{gap:4px}.pill{padding:5px 7px;font-size:10px}.title{font-size:10px}.card h1{font-size:44px}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud"><div class="top"><div class="title">NIGHT SHIFT<br>ROOM 4B</div><div class="stats"><div class="pill" id="battery">Flashlight 100%</div><div class="pill" id="keycard">Keycard 0/3</div></div></div><div class="cross"></div><div id="flash"></div><div id="prompt"></div><div id="message"></div><canvas id="minimap" width="150" height="150"></canvas></div>
+<div class="screen" id="start"><div class="card"><div class="eyebrow">NIGHT SHIFT // 02:13 AM</div><h1>Horror<br>School</h1><p>Recover three keycards. Unlock the east exit. Stay away from the halls when the lights go out.</p><button class="btn" id="play">ENTER SCHOOL</button><div class="controls">WASD / Arrow keys to move · Mouse to look · Shift to run · F flashlight · E interact</div></div></div>
+<div class="screen hidden" id="end"><div class="card"><div class="eyebrow" id="endtag">ESCAPE COMPLETE</div><h1 id="endtitle">You Escaped</h1><p id="endtext"></p><button class="btn" id="again">PLAY AGAIN</button></div></div>
+<script src="game.js"></script>
+</body>
+</html>
